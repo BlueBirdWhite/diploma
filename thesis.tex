@@ -1,0 +1,115 @@
+\documentclass[a4paper,12pt,subf,href,bachelor]{disser8}
+%%% master -- for master thesis
+%%% bachelor -- for bachelor thesis
+%%% specialist -- for specialist diploma
+%%% coursework -- for course work
+
+\usepackage{multirow} %объединение рядов по вертикале в таблицах
+\usepackage{cmap} %делает возможным поиск и выделение символов в pdf
+\usepackage{longtable} %длинные таблицы
+\usepackage{array} % матрицы
+\usepackage{paralist} %пакет для невложенных нумерованных и ненумерованных списков, оформленных по требованиям госта
+\usepackage{xcolor}
+\usepackage{lastpage}
+\usepackage{totcount}
+\usepackage{rotating}
+\usepackage{adjustbox}
+\usepackage{calc}
+\newtotcounter{citnum}
+\def\oldcite{}
+\let\oldcite=\bibcite
+\def\bibcite{\stepcounter{citnum}\oldcite}
+\usepackage[figure,table]{totalcount}
+
+\usepackage{enumitem} %если списки вложенные, то нужен вот этот пакет и три следующие за ним команды
+\usepackage[normalem]{ulem}
+\AddEnumerateCounter{\asbuk}{\@asbuk}{щ}
+\setlist[1]{leftmargin=0cm,itemindent=\parindent}
+\setlist[2]{leftmargin=\parindent,listparindent=\parindent,itemindent=\parindent}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{graphicx} % картинки
+\usepackage{epstopdf} % пакет для автоконвертации eps и ps картинок в pdf
+\epstopdfsetup{update,suffix=,prefersuffix=false}
+\AppendGraphicsExtensions{.ps}
+
+\usepackage{upgreek} %прямые греческие буквы 
+
+
+
+\usepackage[paperwidth=21cm,paperheight=29.7cm,left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry} % определение макета страницы
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc} % кодировка utf-8
+\usepackage[english,russian]{babel} % переносы для русского и английского языков
+\usepackage{subfig} %пакет для картинок в картинке
+\usepackage{wasysym} %всякие символы
+\usepackage{caption} %подписи к таблицам и рисункам
+\captionsetup[figure]{labelsep=endash,justification=justified,singlelinecheck=true,font=small}
+\captionsetup[table]{labelsep=endash,justification=justified,singlelinecheck=false,font=normalsize}
+
+
+
+% правильная нумерация источников в списке литературы
+\makeatletter %считать собачку за обычный символ, а не служебный
+\renewcommand{\@biblabel}[1]{#1}
+\makeatother
+\newcommand{\pfrac}[3][]{\frac{\partial^{#1} #2}{\partial {#3}^{#1}}}
+\newcommand{\pdfrac}[3][]{\dfrac{\partial^{#1} #2}{\partial {#3}^{#1}}}
+\makeatletter
+\newcommand*{\ralph}[1]{\@ralph{\@nameuse{c@#1}}}
+\newcommand*{\@ralph}[1]{\ifcase #1\or а\or б\or в\or г\or д\or е\or ж\or и\or к\or л\or м\or н\or п\or р\or с\or т\or у\orф\or х\or ц\or ш\or щ\or э\or ю\orя\else\@ctrerr \fi}
+\makeatother
+\AddEnumerateCounter{\ralph}{\@ralph}{а}
+\renewcommand{\theenumi}{\ralph{enumi}}
+
+
+%нумерация разделов приложения заглавными русскими буквами
+\renewcommand\theappendix{\Asbuk{chapter}}
+\setcounter{tocdepth}{3}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\theenumii}{\arabic{enumii}}
+
+\makeatletter
+\newcommand{\rmnum}[1]{\romannumeral #1}
+\newcommand{\Rmnum}[1]{\expandafter\@slowromancap\romannumeral #1@}
+\makeatother
+
+
+\begin{document}
+
+
+
+%\input{common} %В этом файле лежат все команды для титульного листа
+
+\input{journal} %В этом файле команды для названий журналов
+%\maketitle
+
+%\include{annotation} % раздел "РЕФЕРАТ"
+% ----------------------------------------------------------------
+\newpage
+\tableofcontents
+%\include{designation} % раздел "ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ"
+% ----------------------------------------------------------------
+%\input{intro} % раздел "ВВЕДЕНИЕ"
+
+%\main % печатает заголовок "ОСНОВНАЯ ЧАСТЬ", не включается в курсовую работу
+
+\input{review} % раздел "Обзор литературы"
+
+%\include{2} % раздел "Постановка задачи работы", не включается в курсоваую работу
+%\include{3} % раздел "Способы и методы теоретических и аналитических исследований"
+%\include{4} % раздел "Результаты и их обсуждение"
+
+%\input{concl} % раздел "ЗАКЛЮЧЕНИЕ"
+
+\bibliographystyle{Kourovkastyle} %Стилевой файл для списка литературы в BibTeX
+\bibliography{References} % подключение списка литературы, сделанного в формате .bib
+
+% ----------------------------------------------------------------
+\appendix % Раздел с Приложениями
+
+%\include{appendix} % Файл с текстом приложения
+
+
+\end{document}

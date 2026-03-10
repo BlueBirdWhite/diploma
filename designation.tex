@@ -1,0 +1,42 @@
+%%
+%% This is file `coursework.rtx',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% coursework.dtx  (with options: `coursework')
+%% 
+%% Copyright (c) 2004-2010 Stanislav Kruchinin.
+%% All rights reserved.
+%% 
+%% This file is part of the disser package.
+%% 
+
+\ProvidesFile{coursework.rtx}
+
+\ifx\@department\empty\chairlabel\@chair\else
+\departmentlabel\@department\par
+\fi
+
+\vspace{2cm}
+\begin{flushright}
+{\mark~\rule{36mm}{0.4pt} \\
+\cwalabel\@sa \\\vspace{5mm}
+\comission~\rule{33mm}{0.4pt}\\
+\rule{65mm}{0.4pt}\\
+\rule{65mm}{0.4pt}\\
+\graddate~~\rule{38mm}{0.4pt}
+}
+\end{flushright}
+
+
+\vspace{1.5cm}
+\@title
+
+\vspace{9cm}
+\begin{flushleft}
+\studentlabel \@author\\[3mm]
+\grouplabel \@groupnumber
+\end{flushleft}
+
+%% End of file `coursework.rtx'.

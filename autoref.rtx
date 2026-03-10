@@ -1,0 +1,5 @@
+%\chapter[Название]{(справочное/обязательное)\\[-2mm]Название}
+%\renewcommand{\baselinestretch}{1.}
+%\newpage
+\chapter[Соотношение С/О]{(обязательное)\\Соотношение С/О}\label{c2o_gas_app}
+
